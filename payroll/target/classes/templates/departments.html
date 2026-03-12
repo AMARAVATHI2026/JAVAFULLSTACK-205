@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="navbar">Payroll System</div>
+<div class="sidebar">
+<a href="/">Dashboard</a>
+<a href="/employees">Employees</a>
+<a href="/departments">Departments</a>
+<a href="/attendance">Attendance</a>
+<a href="/payroll">Payroll</a>
+</div>
+
+<div class="content">
+<div class="card">
+<h2>Departments</h2>
+<form action="/departments/save" method="post">
+<input type="text" name="name" placeholder="Department Name" required>
+<button type="submit">Add Department</button>
+</form>
+
+<table>
+<tr><th>ID</th><th>Name</th><th>Action</th></tr>
+<tr th:each="dep : ${departments}">
+<td th:text="${dep.id}"></td>
+<td th:text="${dep.name}"></td>
+<td><a th:href="@{/departments/delete/{id}(id=${dep.id})}"><button>Delete</button></a></td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

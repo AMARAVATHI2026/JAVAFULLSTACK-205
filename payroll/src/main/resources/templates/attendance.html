@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="navbar">Payroll System</div>
+<div class="sidebar">
+<a href="/">Dashboard</a>
+<a href="/employees">Employees</a>
+<a href="/departments">Departments</a>
+<a href="/attendance">Attendance</a>
+<a href="/payroll">Payroll</a>
+</div>
+
+<div class="content">
+<div class="card">
+<h2>Attendance</h2>
+<form action="/attendance/save" method="post">
+
+<select name="employeeId" required>
+<option value="">Select Employee</option>
+
+<option th:each="e : ${employees}"
+        th:value="${e.id}"
+        th:text="${e.name}">
+</option>
+
+</select>
+
+<input type="date" name="date" required>
+
+<select name="status">
+<option value="Present">Present</option>
+<option value="Absent">Absent</option>
+</select>
+
+<button type="submit">Mark Attendance</button>
+
+</form>
+
+<table>
+<tr><th>ID</th><th>Employee</th><th>Date</th><th>Status</th></tr>
+<tr th:each="att : ${attendances}">
+<td th:text="${att.id}"></td>
+<td th:text="${att.employee.name}"></td>
+<td th:text="${att.date}"></td>
+<td th:text="${att.status}"></td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

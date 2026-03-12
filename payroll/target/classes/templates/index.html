@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<title>Payroll Dashboard</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6f9;
+margin:0;
+}
+
+.navbar{
+background:#2c3e50;
+color:white;
+padding:15px;
+font-size:20px;
+text-align:center;
+}
+
+.sidebar{
+width:200px;
+background:#34495e;
+height:100vh;
+position:fixed;
+padding-top:20px;
+}
+
+.sidebar a{
+display:block;
+color:white;
+padding:12px;
+text-decoration:none;
+}
+
+.sidebar a:hover{
+background:#2c3e50;
+}
+
+.content{
+margin-left:220px;
+padding:30px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:8px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.card h3{
+margin:10px 0;
+font-size:30px;
+}
+
+.card p{
+color:gray;
+}
+
+.employees{border-top:5px solid #3498db;}
+.departments{border-top:5px solid #2ecc71;}
+.attendance{border-top:5px solid #f39c12;}
+.payroll{border-top:5px solid #e74c3c;}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+Employee Payroll Management System
+</div>
+
+<div class="sidebar">
+
+<a th:href="@{/}">Dashboard</a>
+<a th:href="@{/employees}">Employees</a>
+<a th:href="@{/departments}">Departments</a>
+<a th:href="@{/attendance}">Attendance</a>
+<a th:href="@{/payroll}">Payroll</a>
+
+</div>
+
+<div class="content">
+
+<h2>Dashboard</h2>
+
+<div class="cards">
+
+<div class="card employees">
+<h3 th:text="${employeesCount}">0</h3>
+<p>Total Employees</p>
+</div>
+
+<div class="card departments">
+<h3 th:text="${departmentsCount}">0</h3>
+<p>Total Departments</p>
+</div>
+
+<div class="card attendance">
+<h3 th:text="${attendanceCount}">0</h3>
+<p>Total Attendance</p>
+</div>
+
+<div class="card payroll">
+<h3 th:text="${payrollCount}">0</h3>
+<p>Total Payroll Records</p>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

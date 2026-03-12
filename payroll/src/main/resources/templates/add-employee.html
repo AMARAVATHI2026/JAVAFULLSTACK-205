@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Add Employee</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* Add Employee Form Card */
+        .form-card {
+            width: 400px;
+            max-width: 90%;
+            margin: 50px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-card h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .form-card label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        .form-card input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .form-card button {
+            width: 100%;
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .form-card button:hover {
+            background: #2980b9;
+        }
+
+        /* Optional Back Button */
+        .back-btn {
+            margin-top: 10px;
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            color: #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        Employee Payroll Management System
+    </div>
+
+    <div class="sidebar">
+        <a href="/">Dashboard</a>
+        <a href="/employees">Employees</a>
+        <a href="/departments">Departments</a>
+        <a href="/attendance">Attendance</a>
+        <a href="/payroll">Payroll</a>
+    </div>
+
+    <div class="content">
+        <div class="form-card">
+            <h2>Add Employee</h2>
+            <form action="/employees/save" method="post">
+
+                <label>Name</label>
+                <input type="text" name="name" placeholder="Enter employee name" required>
+
+                <label>Email</label>
+                <input type="email" name="email" placeholder="Enter employee email" required>
+
+                <label>Phone</label>
+                <input type="text" name="phone" placeholder="Enter phone number" required>
+
+                <label>Designation</label>
+                <input type="text" name="designation" placeholder="Enter designation" required>
+
+                <label>Salary</label>
+                <input type="number" name="salary" placeholder="Enter salary" required>
+
+                <button type="submit">Save Employee</button>
+            </form>
+
+            <a href="/employees" class="back-btn">← Back to Employees</a>
+        </div>
+    </div>
+
+</body>
+
+</html>
